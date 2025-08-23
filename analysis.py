@@ -1,12 +1,10 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
 import networkx as nx
 from datetime import datetime, timedelta
 from typing import List, Dict, Optional, Tuple
 import numpy as np
 from db import Database
-from models import Client, Order, Product
 import matplotlib
 
 matplotlib.use('TkAgg')  # Важно для работы с Tkinter
