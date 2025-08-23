@@ -15,6 +15,50 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from analysis import DataAnalyzer
 
 class MainApp:
+    """
+        Главное приложение для управления интернет-магазином.
+
+        Attributes
+        ----------
+        root : tk.Tk
+            Корневое окно приложения
+        db : Database
+            Объект для работы с базой данных
+        current_client : Client, optional
+            Текущий выбранный клиент
+        current_order : Order, optional
+            Текущий выбранный заказ
+        analyzer : DataAnalyzer
+            Анализатор данных для построения графиков
+        notebook : ttk.Notebook
+            Виджет для управления вкладками
+        analytics_notebook : ttk.Notebook, optional
+            Виджет для вкладок аналитики
+        dynamics_frame : ttk.Frame, optional
+            Фрейм для графиков динамики
+        clients_frame : ttk.Frame, optional
+            Фрейм для анализа клиентов
+        network_frame : ttk.Frame, optional
+            Фрейм для графа связей
+        period_var : tk.StringVar, optional
+            Переменная для хранения периода анализа
+        clients_tree : ttk.Treeview
+            Таблица клиентов
+        products_tree : ttk.Treeview
+            Таблица товаров
+        orders_tree : ttk.Treeview
+            Таблица заказов
+        client_search_var : tk.StringVar, optional
+            Переменная для поиска клиентов
+        date_from_var : tk.StringVar
+            Переменная для даты начала периода
+        date_to_var : tk.StringVar
+            Переменная для даты окончания периода
+        status_var : tk.StringVar
+            Переменная для статуса заказа
+        status_filter_var : tk.StringVar
+            Переменная для фильтрации по статусу
+        """
     def __init__(self, root: tk.Tk, db: Database):
         self.root = root
         self.db = db
@@ -40,7 +84,12 @@ class MainApp:
         self.setup_gui()
 
     def setup_gui(self):
-        """Настройка основного интерфейса"""
+        """
+                Настройка основного графического интерфейса приложения.
+
+                Создает главное окно, настраивает стили, создает меню и вкладки,
+                инициализирует статусную строку.
+                """
         self.root.title("Менеджер интернет-магазина")
         self.root.geometry("1400x800")
 
@@ -50,11 +99,11 @@ class MainApp:
         # Главное меню
         self.create_menu()
 
-        # Сначала создаем notebook
+        # Создаем notebook
         self.notebook = ttk.Notebook(self.root)
         self.notebook.pack(fill='both', expand=True, padx=10, pady=10)
 
-        # Теперь создаем вкладки в правильном порядке
+        # Cоздаем вкладки
         self.create_clients_tab()
         self.create_products_tab()
         self.create_orders_tab()
@@ -105,7 +154,7 @@ class MainApp:
         help_menu.add_command(label="О программе", command=self.show_about)
 
     def create_clients_tab(self):
-        """Вкладка для работы с клиентами (без поиска и фильтров)"""
+        """Вкладка для работы с клиентами"""
         frame = ttk.Frame(self.notebook)
         self.notebook.add(frame, text="Клиенты")
 
@@ -319,7 +368,7 @@ class MainApp:
         self.load_orders()
 
     def create_products_tab(self):
-        """Вкладка для работы с товарами (без поиска и фильтров)"""
+        """Вкладка для работы с товарами"""
         frame = ttk.Frame(self.notebook)
         self.notebook.add(frame, text="Товары")
 
@@ -1035,7 +1084,7 @@ class MainApp:
         self.update_analytics()
 
     def create_clients_analytics_tab(self):
-        """Вкладка анализа клиентов (переименовано)"""
+        """Вкладка анализа клиентов"""
         frame = ttk.Frame(self.analytics_notebook)
         self.analytics_notebook.add(frame, text="Клиенты")
 
